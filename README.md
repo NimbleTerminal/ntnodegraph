@@ -45,12 +45,12 @@ Requires Go 1.26.8 or later.
 go get nimbleterminal.dev/ntnodegraph@latest
 ```
 
-To build for `GOOS=js GOARCH=wasm` or match NimbleTerminal's vector outline
-renderer, include the same `replace` directives in your application's `go.mod`
-(Go does not inherit replacements from dependencies):
+Bubble Tea v2.3.0 supports `GOOS=js GOARCH=wasm` directly. Remove any
+`replace` directive for the `neomantra/bubbletea` fork when upgrading.
+To match NimbleTerminal's vector outline renderer, add this replacement to
+your application's `go.mod` (Go does not inherit dependency replacements).
 
 ```go
-replace charm.land/bubbletea/v2 => github.com/neomantra/bubbletea/v2 v2.0.0-20261020122444-536722b0bdb6
 replace github.com/srwiley/rasterx => github.com/neomantra/rasterx v0.1.1
 ```
 
@@ -267,8 +267,8 @@ Contributions and feedback are welcome. Please follow our
 
 ## Release process
 
-Release **v0.2.0** includes breaking host integration changes described
-in the [changelog](./CHANGELOG.md) and the host integration contracts above.
+Release **v0.2.1** updates the editor and browser demo dependencies.
+See the [changelog](./CHANGELOG.md) for the v0.2.0 host integration changes.
 The document format remains spec version 1. Go 1.26.8 remains the minimum.
 
 Prepare releases on a branch and run `task ci`. Update the changelog,

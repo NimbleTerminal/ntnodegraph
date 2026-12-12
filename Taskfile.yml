@@ -9,8 +9,8 @@ vars:
   EXE: '{{if eq OS "windows"}}.exe{{end}}'
   WASM_PKGS: . ./editor ./ngmcp
   DEMOS: editor subgraphs mcp
-  GOLANGCI_LINT: github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
-  GOVULNCHECK: golang.org/x/vuln/cmd/govulncheck@v1.9.0
+  GOLANGCI_LINT: github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+  GOVULNCHECK: golang.org/x/vuln/cmd/govulncheck@v1.11.0
 
 tasks:
   default:

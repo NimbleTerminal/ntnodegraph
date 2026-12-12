@@ -16,6 +16,10 @@ for (const file of [
   await access(`web/${file}`);
 }
 
+const runtimeNotices = (await readFile('web/ntwebterm/THIRD-PARTY-NOTICES.txt', 'utf8')).trim();
+const notices = await readFile('web/THIRD_PARTY_NOTICES.md', 'utf8');
+assert.ok(runtimeNotices && notices.includes(runtimeNotices), 'site notices include the bundled ntwebterm licenses');
+
 for (const demo of ['editor', 'subgraphs', 'mcp']) {
   const bytes = await readFile(`web/demos/${demo}.wasm`);
   assert.deepEqual([...bytes.subarray(0, 4)], [0, 97, 115, 109], `${demo}: WASM header`);

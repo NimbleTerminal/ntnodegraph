@@ -110,12 +110,19 @@ examples/cmd/notices (` + "`task notices`" + `).
 	}
 	section(&b, "The Go runtime and standard library", "https://go.dev", goLic)
 
+	var runtimeNotices []byte
 	var missing []string
 	for _, k := range keys {
 		m := modules[k]
 		entries, err := os.ReadDir(m.dir)
 		if err != nil {
 			return fmt.Errorf("%s: %w", m.path, err)
+		}
+		if m.path == "nimbleterminal.dev/booba" {
+			runtimeNotices, err = os.ReadFile(filepath.Join(m.dir, "serve", "static", "ntwebterm", "THIRD-PARTY-NOTICES.txt"))
+			if err != nil {
+				return err
+			}
 		}
 		var texts [][]byte
 		for _, e := range entries {
@@ -141,13 +148,10 @@ examples/cmd/notices (` + "`task notices`" + `).
 		return fmt.Errorf("no license file in: %s", strings.Join(missing, ", "))
 	}
 
-	for _, name := range []string{"ntwebterm", "ghostty-web", "ghostty", "pako"} {
-		text, err := os.ReadFile(filepath.Join(repoRoot, "web", "licenses", name+".txt"))
-		if err != nil {
-			return err
-		}
-		section(&b, "Browser runtime: "+name, "", text)
+	if len(bytes.TrimSpace(runtimeNotices)) == 0 {
+		return fmt.Errorf("missing booba browser runtime notices")
 	}
+	section(&b, "Browser runtime: ntwebterm", "", runtimeNotices)
 
 	_, err = os.Stdout.Write(append(bytes.TrimRight(b.Bytes(), "\n"), '\n'))
 	return err
