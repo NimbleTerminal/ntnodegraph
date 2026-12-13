@@ -27,7 +27,7 @@ import (
 
 // defaultImplementationVersion tracks the library release, independently of the
 // MCP protocol version. Hosts may override it through ImplementationInfo.
-const defaultImplementationVersion = "0.2.1"
+const defaultImplementationVersion = "0.2.2"
 
 // MCP protocol version and JSON-RPC 2.0 error codes.
 const (

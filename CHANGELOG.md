@@ -2,6 +2,15 @@
 
 All notable changes to `nimbleterminal.dev/ntnodegraph` are documented in this file.
 
+## [0.2.2] - 2026-12-13
+
+### Changed
+
+- Updated ntcanvas to v0.3.1 to reduce allocations when writing text and
+  drawing shapes in the editor's grapheme grid.
+- Updated the default MCP client and server implementation version to `0.2.2`.
+  The graph document format remains at version 1.
+
 ## [0.2.1] - 2026-12-13
 
 ### Added

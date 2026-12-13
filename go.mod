@@ -10,7 +10,7 @@ require (
 	github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/image v0.49.0
-	nimbleterminal.dev/ntcanvas v0.3.0
+	nimbleterminal.dev/ntcanvas v0.3.1
 	nimbleterminal.dev/ntfonts v0.3.1
 	nimbleterminal.dev/ntpicture v0.3.1
 )
