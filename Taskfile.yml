@@ -174,7 +174,7 @@ tasks:
       GOARCH: wasm
     cmds:
       - 'go test -mod=readonly -count=1 -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" . ./editor ./ngmcp'
-      - 'go -C examples test -mod=readonly -count=1 -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" .'
+      - 'go -C examples test -mod=readonly -count=1 -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./...'
 
   build-wasm:
     desc: Build browser WASM demo binaries into web/demos/
