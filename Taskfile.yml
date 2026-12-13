@@ -191,6 +191,7 @@ tasks:
     desc: Build browser WASM demos, export booba/ntwebterm assets, and run site smoke checks
     cmds:
       - task: build-wasm
+      - rm -rf web/booba web/ghostty-web web/ntwebterm
       - go -C examples tool booba-assets --no-index ../web
       - cp LICENSE THIRD_PARTY_NOTICES.md web/
       - task: check-site

@@ -80,14 +80,6 @@ async function main() {
   });
   await terminal.init();
 
-  terminal.attachCustomWheelEventHandler(event => {
-    if (terminal.hasMouseTracking() && terminal.term?.inputHandler) {
-      terminal.term.inputHandler.handleWheel(event);
-      return true;
-    }
-    return false;
-  });
-
   terminal.setActionKeyEncoder({
     canEncode: gesture => terminal.encodeKey(gesture) !== null,
     encode: gesture => terminal.encodeKey(gesture),
