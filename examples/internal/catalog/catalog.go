@@ -194,7 +194,7 @@ func New() *Environment {
 		},
 		{
 			ID:          ntnodegraph.MustParseTypeID("surface/ntpicture@1"),
-			Description: "Presents RGBA frames via Kitty pixel graphics or half-block glyphs.",
+			Description: "Presents RGBA frames via Kitty, Sixel, iTerm2, or half-block glyphs.",
 			Params: []ntnodegraph.ParamDef{
 				{Name: "fit", Type: ntnodegraph.ParamString, Default: "contain", Enum: []string{"contain", "cover", "fill"}},
 				{Name: "title", Type: ntnodegraph.ParamString, Default: "Stage Output"},

@@ -1925,3 +1925,56 @@ func TestDefaultThemeCoversStandardNamespaces(t *testing.T) {
 		}
 	}
 }
+
+func TestVectorTeaImages(t *testing.T) {
+	for _, protocol := range []tea.ImageProtocol{tea.ImageProtocolSixel, tea.ImageProtocolITerm2} {
+		t.Run(protocol.String(), func(t *testing.T) {
+			ed := New(nil, nil, Options{TeaImages: true, Width: 90, Height: 20, ShowInspector: true})
+			pump := func(cmd tea.Cmd) { pumpEditorCmds(ed, cmd, 32) }
+			defer func() { pump(ed.Close()) }()
+			ed.SetScreenOffset(3, 5)
+			_, cmd := ed.Update(tea.ImageSupportMsg{Protocol: protocol, CellWidth: 8, CellHeight: 16})
+			pump(cmd)
+			check := func(cols, rows int) {
+				t.Helper()
+				ed.View()
+				imgs := ed.TeaImages()
+				if ed.vectorBackend() != strings.ToLower(protocol.String()) || len(imgs) != 1 {
+					t.Fatalf("backend %s, got %d images", ed.vectorBackend(), len(imgs))
+				}
+				img := imgs[0]
+				if img.Image == nil || img.X != 3 || img.Y != 6 || img.Width != cols || img.Height != rows {
+					t.Fatalf("unexpected image at (%d,%d) size %dx%d", img.X, img.Y, img.Width, img.Height)
+				}
+			}
+			check(58, 18)
+			if len(ed.TeaImages(image.Rect(3, 6, 61, 24))) != 0 {
+				t.Fatal("fully occluded canvas still visible")
+			}
+			pump(ed.SetSize(52, 14))
+			check(52, 12)
+			pump(ed.SetMode(RenderGrid))
+			if len(ed.TeaImages()) != 0 {
+				t.Fatal("overlay in grid mode")
+			}
+			pump(ed.SetMode(RenderVector))
+			check(52, 12)
+			pump(ed.ToggleGraphicsMode())
+			if ed.Picture().Mode() != ntpicture.PictureGlyph || len(ed.TeaImages()) != 0 {
+				t.Fatal("expected half-block fallback")
+			}
+			pump(ed.ToggleGraphicsMode())
+			check(52, 12)
+		})
+	}
+}
+
+func TestVectorStringHostKeepsGlyphs(t *testing.T) {
+	ed := New(nil, nil, Options{})
+	defer func() { pumpEditorCmds(ed, ed.Close(), 32) }()
+	_, cmd := ed.Update(tea.ImageSupportMsg{Protocol: tea.ImageProtocolSixel})
+	pumpEditorCmds(ed, cmd, 32)
+	if ed.Picture().Mode() != ntpicture.PictureGlyph || len(ed.TeaImages()) != 0 {
+		t.Fatal("string-only host switched to an overlay")
+	}
+}

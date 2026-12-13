@@ -44,6 +44,7 @@ func newSubgraphsDemo(initialMode editor.RenderMode) *subgraphsDemo {
 	}
 	leftW, _ := m.paneWidths()
 	m.ed = editor.New(spec, env.Registry, editor.Options{
+		TeaImages:           true,
 		BackendProfile:      env.Backend,
 		Library:             env.Library,
 		OnRegisterComponent: env.RegisterComponent,
@@ -157,6 +158,7 @@ func (m *subgraphsDemo) View() tea.View {
 		out = lipgloss.JoinHorizontal(lipgloss.Top, left, sepStyled, right)
 	}
 	v := tea.NewView(out)
+	v.Images = m.ed.TeaImages()
 	v.AltScreen = true
 	v.MouseMode = tea.MouseModeAllMotion
 	v.ReportFocus = true

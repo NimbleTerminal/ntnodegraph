@@ -163,6 +163,7 @@ func newMCPDemo(initialMode editor.RenderMode) *mcpDemo {
 
 	leftW, _ := m.paneWidths()
 	m.ed = editor.New(initial, env.Registry, editor.Options{
+		TeaImages:           true,
 		BackendProfile:      env.Backend,
 		Library:             env.Library,
 		OnRegisterComponent: env.RegisterComponent,
@@ -366,6 +367,9 @@ func (m *mcpDemo) View() tea.View {
 		out = lipgloss.JoinHorizontal(lipgloss.Top, left, sepStyled, right)
 	}
 	v := tea.NewView(out)
+	if leftW > 0 {
+		v.Images = m.ed.TeaImages()
+	}
 	v.AltScreen = true
 	v.MouseMode = tea.MouseModeAllMotion
 	v.ReportFocus = true

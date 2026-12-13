@@ -25,7 +25,7 @@ type RenderMode uint8
 const (
 	// RenderVector rasterizes anti-aliased cubic Bezier wires, rounded node
 	// cards, and embedded JetBrains Mono typography via rasterx into an
-	// ntpicture.Picture (full-resolution Kitty graphics where supported, with
+	// ntpicture.Picture (Kitty, optional Sixel or iTerm2 graphics, and
 	// automatic truecolor half-block glyph fallback).
 	RenderVector RenderMode = iota
 	// RenderGrid renders the same scene into an ntcanvas.GraphemeGrid using

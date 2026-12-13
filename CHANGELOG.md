@@ -4,6 +4,13 @@ All notable changes to `nimbleterminal.dev/ntnodegraph` are documented in this f
 
 ## [0.2.1] - Unreleased
 
+### Added
+
+- Vector mode in all three demos now detects Sixel and iTerm2 inline images
+  alongside Kitty. Press `g` to switch between graphics and half-blocks.
+  Embedded editors can opt in with `editor.Options.TeaImages` and
+  `ed.TeaImages()` in the host's `tea.View.Images`.
+
 ### Changed
 
 - Updated the browser demos to booba v0.14.0 with ntwebterm v0.6.2.

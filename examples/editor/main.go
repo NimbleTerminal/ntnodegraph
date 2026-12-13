@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 // Command editor showcases the interactive Bubble Tea v2 ntnodegraph/editor
-// canvas across Vector (rasterx + ntpicture Kitty/half-block) and Grid
+// canvas across Vector (rasterx + ntpicture graphics/half-block) and Grid
 // (ntcanvas.GraphemeGrid) rendering modes, inline parameter drawers, and
 // simulated on-card RGBA/text previews.
 package main
@@ -31,6 +31,7 @@ func newEditorDemo(initialMode editor.RenderMode) *editorDemo {
 	spec := catalog.EditorSpec()
 
 	ed := editor.New(spec, env.Registry, editor.Options{
+		TeaImages:           true,
 		BackendProfile:      env.Backend,
 		Library:             env.Library,
 		OnRegisterComponent: env.RegisterComponent,
@@ -102,6 +103,7 @@ func (m *editorDemo) View() tea.View {
 		return tea.NewView("")
 	}
 	v := tea.NewView(m.ed.View())
+	v.Images = m.ed.TeaImages()
 	v.AltScreen = true
 	v.MouseMode = tea.MouseModeAllMotion
 	v.ReportFocus = true

@@ -186,7 +186,7 @@ func (m *Model) handleKeyPress(ev tea.KeyPressMsg) tea.Cmd {
 		return m.ToggleMode()
 
 	case "g":
-		return m.ToggleKittyMode()
+		return m.ToggleGraphicsMode()
 
 	case "P":
 		m.SetShowPerfHUD(!m.ShowPerfHUD())
@@ -1286,7 +1286,7 @@ func (m *Model) renderHelpLines(w int) []string {
 		"  x / Del  Delete selected",
 		"  G (x2)   Group -> Promote Component",
 		"  z        Collapse node/group",
-		"  v / g    Vector↔Grid / Kitty↔Glyph",
+		"  v / g    Vector↔Grid / Graphics↔Glyph",
 		"  L        Auto-layout graph",
 		"  u / U    Undo / Redo",
 	}

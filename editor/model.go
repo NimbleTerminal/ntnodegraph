@@ -63,6 +63,10 @@ type Options struct {
 	Width               int
 	Height              int
 	ShowInspector       bool
+
+	// TeaImages enables Sixel and iTerm2 when the host includes Model.TeaImages
+	// in tea.View.Images. Leave disabled for string-only hosts.
+	TeaImages bool
 }
 
 type focusArea uint8
@@ -276,6 +280,7 @@ func New(spec *nodegraph.Spec, reg *nodegraph.Registry, opts Options) *Model {
 	pic := ntpicture.New(ntpicture.Options{
 		Session:     opts.PictureSession,
 		AutoMode:    true,
+		TeaImages:   opts.TeaImages,
 		StableID:    true,
 		RetireDelay: -1,
 		Render: ntpicture.Config{
@@ -943,9 +948,11 @@ func (m *Model) ToggleMode() tea.Cmd {
 	return m.SetMode(RenderVector)
 }
 
-// ToggleKittyMode toggles ntpicture between Kitty graphics and half-block glyph
-// rendering while in RenderVector mode.
-func (m *Model) ToggleKittyMode() tea.Cmd {
+// ToggleKittyMode is the original name for ToggleGraphicsMode.
+func (m *Model) ToggleKittyMode() tea.Cmd { return m.ToggleGraphicsMode() }
+
+// ToggleGraphicsMode switches between detected graphics and half-block glyphs.
+func (m *Model) ToggleGraphicsMode() tea.Cmd {
 	if m.pic == nil || m.mode != RenderVector {
 		return nil
 	}
@@ -954,7 +961,7 @@ func (m *Model) ToggleKittyMode() tea.Cmd {
 	cmd := m.pic.ToggleMode()
 	szCmd := m.syncPictureSize()
 	m.vectorDirty = true
-	m.statusMsg = fmt.Sprintf("Vector backend: %v", m.pic.Mode())
+	m.statusMsg = "Vector backend: " + m.vectorBackend()
 	return tea.Batch(cmd, szCmd, m.refreshVectorIfReady())
 }
 
@@ -2037,11 +2044,11 @@ func (m *Model) WantCaptureKeyboard() bool {
 func (m *Model) Update(msg tea.Msg) (*Model, tea.Cmd) {
 	var cmds []tea.Cmd
 
-	// Always forward messages to ntpicture so Kitty probing, cell pixel reports,
+	// Always forward messages to ntpicture so graphics probing, cell pixel reports,
 	// and prepared frames complete cleanly.
 	if m.pic != nil {
 		cwBefore, chBefore := m.pic.CellPixelSize()
-		kittyBefore := m.pic.KittySupported()
+		modeBefore, protocolBefore := m.pic.Mode(), m.pic.ImageProtocol()
 		if cmd := m.pic.Update(msg); cmd != nil {
 			cmds = append(cmds, cmd)
 		}
@@ -2050,7 +2057,7 @@ func (m *Model) Update(msg tea.Msg) (*Model, tea.Cmd) {
 		if cellMetricsChanged && !m.userMovedCamera {
 			m.fitCameraInitial()
 		}
-		if (cellMetricsChanged || m.pic.KittySupported() != kittyBefore) && m.mode == RenderVector {
+		if (cellMetricsChanged || m.pic.Mode() != modeBefore || m.pic.ImageProtocol() != protocolBefore) && m.mode == RenderVector {
 			m.vectorDirty = true
 		}
 	}
@@ -2082,15 +2089,11 @@ func (m *Model) Update(msg tea.Msg) (*Model, tea.Cmd) {
 				}
 			}
 			st := m.pic.Status()
-			backend := "glyph"
-			if m.pic.Mode() == ntpicture.PictureKitty {
-				backend = "kitty"
-			}
 			m.emitPerfEvent(PerfEvent{
 				Kind:             "picture_present",
 				Timestamp:        now,
 				DragKind:         m.drag.kind.String(),
-				Backend:          backend,
+				Backend:          m.vectorBackend(),
 				KittyFormat:      fmt.Sprint(st.Format),
 				KittyMedium:      fmt.Sprint(st.Medium),
 				PixelW:           m.perf.LastPixelW,
@@ -2104,7 +2107,10 @@ func (m *Model) Update(msg tea.Msg) (*Model, tea.Cmd) {
 
 	case ntpicture.ErrorMsg:
 		if m.pic != nil && ev.Owner == m.pic {
-			if m.pic.Mode() == ntpicture.PictureKitty {
+			if m.pic.Mode() == ntpicture.PictureTeaImage {
+				cmds = append(cmds, m.pic.SetMode(ntpicture.PictureGlyph))
+				m.vectorDirty = true
+			} else if m.pic.Mode() == ntpicture.PictureKitty {
 				m.kittyGridOverflow = true
 				m.kittyPrevAutoMode = m.picAutoMode
 				cmds = append(cmds, m.pic.SetMode(ntpicture.PictureGlyph), m.syncPictureSize())
@@ -2220,6 +2226,32 @@ func (m *Model) View() string {
 	return header + "\n" + body + "\n" + footer
 }
 
+// TeaImages returns the Sixel or iTerm2 canvas for tea.View.Images after View.
+// SetScreenOffset positions the editor. Occluders are in screen cell coordinates.
+// Kitty, half-blocks and grid rendering are already included in View.
+func (m *Model) TeaImages(occluders ...image.Rectangle) []tea.Image {
+	if m.mode != RenderVector || m.pic == nil {
+		return nil
+	}
+	cols, _ := m.splitColumns()
+	w, h := m.pic.Size()
+	if cols <= 0 || w < cols || h < m.bodyRows() {
+		return nil
+	}
+	return m.pic.TeaImages(m.offsetX, m.offsetY+1, occluders...)
+}
+
+func (m *Model) vectorBackend() string {
+	switch m.pic.Mode() {
+	case ntpicture.PictureKitty:
+		return "kitty"
+	case ntpicture.PictureTeaImage:
+		return strings.ToLower(m.pic.ImageProtocol().String())
+	default:
+		return "glyph"
+	}
+}
+
 func (m *Model) splitColumns() (canvasCols, inspectorCols int) {
 	needSide := m.showInspector || m.focus == focusPalette || m.focus == focusInspector || m.focus == focusQuickConnect || m.focus == focusHelp
 	if !needSide || m.cols < minCanvasForSplit+inspectorMinCols {
@@ -2317,14 +2349,9 @@ func (m *Model) refreshVectorPicture() tea.Cmd {
 
 	pxW, pxH := m.canvasVectorPixelSize(canvasCols, bodyRows)
 
-	backendTag := "GLYPH"
-	backendLower := "glyph"
-	if m.pic.Mode() == ntpicture.PictureKitty {
-		backendTag = "KITTY"
-		backendLower = "kitty"
-	}
+	backendLower := m.vectorBackend()
 	hud := fmt.Sprintf("VECTOR·%s  %d%%  (%d,%d)  %dn %de%s",
-		backendTag,
+		strings.ToUpper(backendLower),
 		int(math.Round(m.cam.Zoom*100)),
 		int(math.Round(m.cam.PanX)),
 		int(math.Round(m.cam.PanY)),

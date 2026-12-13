@@ -20,8 +20,8 @@ identically in native terminals and `GOOS=js GOARCH=wasm` browser sessions.
   embedded Draft 2020-12 JSON Schema (`SchemaV1JSON`).
 - **`ntnodegraph/editor`** embeds a visual node-and-wire canvas in Bubble Tea v2,
   pairing antialiased [`rasterx`](https://github.com/srwiley/rasterx) vector
-  rendering via [`ntpicture`](https://github.com/NimbleTerminal/ntpicture) (Kitty
-  graphics with half-block glyph fallback) with Unicode cell-grid rendering via
+  rendering via [`ntpicture`](https://github.com/NimbleTerminal/ntpicture) (Kitty,
+  Sixel, or iTerm2 graphics with half-block glyph fallback) with Unicode cell-grid rendering via
   [`ntcanvas`](https://github.com/NimbleTerminal/ntcanvas).
 - **`ntnodegraph/ngmcp`** serves transport-agnostic MCP JSON-RPC 2.0 authoring
   tools (`list`, `read`, `validate`, `edit`, `component`) and component catalog
@@ -118,7 +118,8 @@ import (
 )
 
 ed := editor.New(spec, reg, editor.Options{
-	Mode:  editor.RenderVector, // or editor.RenderGrid
+	Mode:      editor.RenderVector, // or editor.RenderGrid
+	TeaImages: true,                // enable Sixel and iTerm2 overlays
 	Width: 100, Height: 30,
 	Commit: func(next *ntnodegraph.Spec, diff ntnodegraph.SpecDiff) error {
 		// Apply next/diff to your host runtime; return an error to reject & roll back.
@@ -131,7 +132,13 @@ In your host Bubble Tea model:
 
 - Return `ed.Init()` from `Init`.
 - Forward messages to `ed, cmd = ed.Update(msg)` and call `ed.SetSize(w, h)` on `tea.WindowSizeMsg`.
-- Include `ed.View()` in your root `tea.View` (with `AltScreen = true` and `MouseMode = tea.MouseModeAllMotion`).
+- Build the root view with `v := tea.NewView(ed.View())`, then set
+  `v.Images = ed.TeaImages()`, `v.AltScreen = true` and `v.MouseMode = tea.MouseModeAllMotion`.
+  For an embedded pane, set `ed.SetScreenOffset(col, row)` to its top-left cell
+  and append the images to the root view. The editor accounts for its header.
+- Leave `TeaImages` disabled if your host only renders the view string. Kitty
+  graphics and half-block glyphs both work in that case. In vector mode,
+  press `g` to toggle between detected graphics and half-blocks.
 - Return `tea.Sequence(ed.Close(), tea.Quit)` on shutdown so `ntpicture` cleans up terminal image placements.
 
 ### Serve headless MCP authoring tools
@@ -209,7 +216,7 @@ does not synthesize hot-inlet or frame-bound execution hints.
 | Package | Description |
 | --- | --- |
 | `nimbleterminal.dev/ntnodegraph` | `Spec`, `TypeID`, `DataType`, `Capability`, `Registry`, `BackendProfile`, `Validate`, `EditOp` / `ApplyEdits`, `Diff`, composable `Library` / `Flatten` / `ExtractSubgraph` (`graph/*`), YAML/JSON codecs, and Draft 2020-12 JSON Schema (`SchemaV1JSON`). |
-| `nimbleterminal.dev/ntnodegraph/editor` | Bubble Tea v2 visual node-and-wire canvas (`RenderVector` Kitty/half-block + `RenderGrid` `ntcanvas`), pan/zoom, port wiring, collapsible inline parameter and live preview drawers, undo/redo, group-to-subgraph promotion (`G`), and breadcrumb component drill-in (`Enter` / `Backspace`). |
+| `nimbleterminal.dev/ntnodegraph/editor` | Bubble Tea v2 visual node-and-wire canvas (`RenderVector` Kitty/Sixel/iTerm2/half-block + `RenderGrid` `ntcanvas`), pan/zoom, port wiring, collapsible inline parameter and live preview drawers, undo/redo, group-to-subgraph promotion (`G`), and breadcrumb component drill-in (`Enter` / `Backspace`). |
 | `nimbleterminal.dev/ntnodegraph/ngmcp` | Concurrency-safe, zero-I/O MCP JSON-RPC 2.0 authoring server (`list`, `read`, `validate`, `edit`, `component`, `catalog://ntnodegraph/library`) and `DocumentStore` interface (`MemoryStore` included). |
 
 ## Examples
@@ -219,7 +226,7 @@ the browser via [`booba`](https://github.com/NimbleTerminal/booba) and
 `ntwebterm` (with OSC 7501 touch/action bars):
 
 ```sh
-task run-editor               # visual graph editor (Vector Kitty/half-block + Grid toggle)
+task run-editor               # visual graph editor (Vector Kitty/Sixel/iTerm2/half-block + Grid toggle)
 task run-editor -- -mode=grid # start directly in Unicode ntcanvas cell-grid mode
 task run-subgraphs            # composable graph/* library, Enter drill-in, G promotion & Flatten()
 task run-mcp                  # split-pane live ngmcp JSON-RPC 2.0 co-editing + canonical YAML
@@ -267,7 +274,7 @@ Contributions and feedback are welcome. Please follow our
 
 ## Release process
 
-Release **v0.2.1** updates the editor and browser demo dependencies.
+Release **v0.2.1** adds Sixel and iTerm2 support and updates demo dependencies.
 See the [changelog](./CHANGELOG.md) for the v0.2.0 host integration changes.
 The document format remains spec version 1. Go 1.26.8 remains the minimum.
 
