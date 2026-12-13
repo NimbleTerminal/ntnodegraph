@@ -274,7 +274,7 @@ Contributions and feedback are welcome. Please follow our
 
 ## Release process
 
-Release **v0.2.1** adds Sixel and iTerm2 support and updates demo dependencies.
+Release **v0.2.2** updates ntcanvas to v0.3.1 to reduce grid rendering allocations.
 See the [changelog](./CHANGELOG.md) for the v0.2.0 host integration changes.
 The document format remains spec version 1. Go 1.26.8 remains the minimum.
 

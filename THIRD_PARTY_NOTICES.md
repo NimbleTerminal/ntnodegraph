@@ -764,7 +764,7 @@ The following files are under their respective licenses:
   * ./etc/booba.png remains **All Rights Reserved** by Neomantra Corp.  You may use it only in unmodified form and only as part of this project (e.g., in forks or distributions of the project).  You may **not** extract it for unrelated use, modify it, or redistribute it separately without explicit permission.
 ```
 
-## nimbleterminal.dev/ntcanvas v0.3.0
+## nimbleterminal.dev/ntcanvas v0.3.1
 
 ```
 MIT License

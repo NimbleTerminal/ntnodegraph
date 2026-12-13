@@ -8,7 +8,7 @@ require (
 	charm.land/lipgloss/v2 v2.1.1
 	github.com/charmbracelet/x/ansi v0.12.0
 	nimbleterminal.dev/booba v0.14.0
-	nimbleterminal.dev/ntnodegraph v0.2.1
+	nimbleterminal.dev/ntnodegraph v0.2.2
 )
 
 require (
@@ -33,7 +33,7 @@ require (
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
-	nimbleterminal.dev/ntcanvas v0.3.0 // indirect
+	nimbleterminal.dev/ntcanvas v0.3.1 // indirect
 	nimbleterminal.dev/ntfonts v0.3.1 // indirect
 	nimbleterminal.dev/ntpicture v0.3.1 // indirect
 )
