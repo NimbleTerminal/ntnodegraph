@@ -62,5 +62,5 @@ nimbleterminal.dev/ntcanvas v0.3.0 h1:YSgclYwr3SUSjBO5mGfNQLLVvHHgR7OnMZsB5ijafH
 nimbleterminal.dev/ntcanvas v0.3.0/go.mod h1:MVjBItnOXHgssaVp4xHm2uy/Q9K4lHAAzfx+wRVerKc=
 nimbleterminal.dev/ntfonts v0.3.1 h1:edPKRRMG3mJDGEEiqYNXRSakYnx9cSr2KpVLpmzPi5o=
 nimbleterminal.dev/ntfonts v0.3.1/go.mod h1:G8a7vDkY3uYxrydtdTlJ7KbZpxtL4MTimyMhkwdPr2Q=
-nimbleterminal.dev/ntpicture v0.3.0 h1:YD9+hrjXm3Qilr4hFB6MEhMSRUltWd3uYyWziecQII4=
-nimbleterminal.dev/ntpicture v0.3.0/go.mod h1:maBQxAMLnPM6fP+vvjHqK4eSMJJTubpbx16C2hqdClI=
+nimbleterminal.dev/ntpicture v0.3.1 h1:iWMJy0kYa1jb6681kFIkybEoWazHMzH09CEZAsxH/G4=
+nimbleterminal.dev/ntpicture v0.3.1/go.mod h1:maBQxAMLnPM6fP+vvjHqK4eSMJJTubpbx16C2hqdClI=

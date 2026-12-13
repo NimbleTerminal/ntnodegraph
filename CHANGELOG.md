@@ -16,8 +16,8 @@ All notable changes to `nimbleterminal.dev/ntnodegraph` are documented in this f
 - Updated the browser demos to booba v0.14.0 with ntwebterm v0.6.2.
   The demos now use ntwebterm's native wheel handling. Site builds refresh
   the runtime assets and use browser notices from the pinned booba module.
-- Updated ntcanvas and ntpicture to v0.3.0 and switched to upstream
-  Bubble Tea v2.3.0 for native and WASM builds. Applications can remove
+- Updated ntcanvas to v0.3.0 and ntpicture to v0.3.1. Native and WASM builds
+  now use upstream Bubble Tea v2.3.0. Applications can remove
   the `neomantra/bubbletea` replacement from their `go.mod`.
 - Updated the default MCP client and server implementation version to `0.2.1`.
   The graph document format remains at version 1.

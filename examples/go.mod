@@ -35,7 +35,7 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 	nimbleterminal.dev/ntcanvas v0.3.0 // indirect
 	nimbleterminal.dev/ntfonts v0.3.1 // indirect
-	nimbleterminal.dev/ntpicture v0.3.0 // indirect
+	nimbleterminal.dev/ntpicture v0.3.1 // indirect
 )
 
 replace nimbleterminal.dev/ntnodegraph => ..

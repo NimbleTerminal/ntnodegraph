@@ -855,7 +855,7 @@ The Go reference fonts (`Go-*.ttf`, `GoMono-*.ttf`) are unused and carry their
 own license in `LICENSE.gofont`.
 ```
 
-## nimbleterminal.dev/ntpicture v0.3.0
+## nimbleterminal.dev/ntpicture v0.3.1
 
 ```
 MIT License

@@ -12,7 +12,7 @@ require (
 	golang.org/x/image v0.49.0
 	nimbleterminal.dev/ntcanvas v0.3.0
 	nimbleterminal.dev/ntfonts v0.3.1
-	nimbleterminal.dev/ntpicture v0.3.0
+	nimbleterminal.dev/ntpicture v0.3.1
 )
 
 require (
