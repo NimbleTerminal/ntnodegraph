@@ -39,7 +39,7 @@ authoring core for push-based media, WebGPU, WASI, and `agent/*` LLM pipelines.
 
 ## Install
 
-Requires Go 1.26.8 or later.
+Requires Go 1.27 or later.
 
 ```sh
 go get nimbleterminal.dev/ntnodegraph@latest
@@ -242,7 +242,7 @@ Run `task ci` before submitting changes. It checks Go formatting, module
 tidiness, dependency checksums, `golangci-lint`, `go vet`, race-enabled unit
 tests, `GOOS=js GOARCH=wasm` builds and Node execution tests, headless browser
 demo smoke checks, third-party notices, and bounded fuzzing across all eleven
-fuzz targets. It requires Go 1.26.8+, a C compiler for the race detector,
+fuzz targets. It requires Go 1.27+, a C compiler for the race detector,
 [Task](https://taskfile.dev), and Node.js.
 
 ```sh

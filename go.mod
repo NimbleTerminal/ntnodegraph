@@ -1,25 +1,25 @@
 module nimbleterminal.dev/ntnodegraph
 
-go 1.26.8
+go 1.27.0
 
 require (
-	charm.land/bubbletea/v2 v2.4.1
-	charm.land/lipgloss/v2 v2.1.1
-	github.com/charmbracelet/x/ansi v0.12.2
+	charm.land/bubbletea/v2 v2.4.2
+	charm.land/lipgloss/v2 v2.1.2
+	github.com/charmbracelet/x/ansi v0.12.4
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 	github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/image v0.49.0
 	nimbleterminal.dev/ntcanvas v0.3.1
 	nimbleterminal.dev/ntfonts v0.3.1
-	nimbleterminal.dev/ntpicture v0.3.2
+	nimbleterminal.dev/ntpicture v0.4.0
 )
 
 require (
 	charm.land/bubbles/v2 v2.2.2 // indirect
 	github.com/bits-and-blooms/bitset v1.30.3 // indirect
 	github.com/charmbracelet/colorprofile v0.4.3 // indirect
-	github.com/charmbracelet/ultraviolet v0.0.0-20261216112014-4a8c41abade1 // indirect
+	github.com/charmbracelet/ultraviolet v0.0.0-20261229074204-f495e02b24d4 // indirect
 	github.com/charmbracelet/x/term v0.2.2 // indirect
 	github.com/charmbracelet/x/termios v0.1.1 // indirect
 	github.com/charmbracelet/x/windows v0.2.2 // indirect
