@@ -755,9 +755,12 @@ func FuzzEditorInteractions(f *testing.F) {
 	f.Add([]byte{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15})
 	f.Add([]byte{5, 12, 3, 8, 1, 14, 9, 2, 6, 11, 4, 7, 13, 0})
 
-	reg, profile := newTestRegistry()
+	// Group the selection, then promote it to a reusable component.
+	f.Add([]byte{8 * 8, 8 * 8})
 
 	f.Fuzz(func(t *testing.T, ops []byte) {
+		// Promotion registers new types. Keep each interaction sequence independent.
+		reg, profile := newTestRegistry()
 		if len(ops) > 48 {
 			ops = ops[:48]
 		}
@@ -825,9 +828,9 @@ func FuzzEditorInteractions(f *testing.F) {
 			if _, err := nodegraph.MarshalYAML(cur); err != nil {
 				t.Fatalf("step %d produced unserializable spec: %v", idx, err)
 			}
-			// Invariant 2: Whenever LiveSynced is true, Validate must pass with 0 issues.
+			// Invariant 2: A synced canvas must validate with the editor’s graph-aware profile.
 			if ed.LiveSynced() {
-				if _, err := nodegraph.Validate(cur, reg, nodegraph.ValidateOptions{Backend: &profile}); err != nil {
+				if _, err := nodegraph.Validate(cur, reg, ed.validateOpts()); err != nil {
 					t.Fatalf("step %d LiveSynced==true but Validate failed: %v", idx, err)
 				}
 			}
