@@ -33,7 +33,7 @@ require (
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
-	nimbleterminal.dev/ntcanvas v0.3.1 // indirect
+	nimbleterminal.dev/ntcanvas v0.4.0 // indirect
 	nimbleterminal.dev/ntfonts v0.3.1 // indirect
 	nimbleterminal.dev/ntpicture v0.4.0 // indirect
 )

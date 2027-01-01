@@ -7,8 +7,8 @@ All notable changes to `nimbleterminal.dev/ntnodegraph` are documented in this f
 ### Changed
 
 - **Requires Go 1.27**, up from 1.26.8.
-- Update Bubble Tea to v2.4.2, Lip Gloss to v2.1.2, x/ansi to v0.12.4 and
-  ntpicture to v0.4.0, and the examples to Booba v0.16.1.
+- Update Bubble Tea to v2.4.2, Lip Gloss to v2.1.2, x/ansi to v0.12.4,
+  ntpicture to v0.4.0 and ntcanvas to v0.4.0, and the examples to Booba v0.16.1.
 
 ## [0.2.2] - 2026-12-13
 
