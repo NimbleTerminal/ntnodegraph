@@ -274,9 +274,9 @@ Contributions and feedback are welcome. Please follow our
 
 ## Release process
 
-Release **v0.2.2** updates ntcanvas to v0.3.1 to reduce grid rendering allocations.
+Release **v0.3.0** requires Go 1.27 and updates ntcanvas to v0.4.0.
 See the [changelog](./CHANGELOG.md) for the v0.2.0 host integration changes.
-The document format remains spec version 1. Go 1.26.8 remains the minimum.
+The document format remains spec version 1.
 
 Prepare releases on a branch and run `task ci`. Update the changelog,
 `examples/go.mod`, and the default MCP implementation version together. Regenerate

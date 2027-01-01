@@ -8,7 +8,7 @@ require (
 	charm.land/lipgloss/v2 v2.1.2
 	github.com/charmbracelet/x/ansi v0.12.4
 	nimbleterminal.dev/booba v0.16.1
-	nimbleterminal.dev/ntnodegraph v0.2.2
+	nimbleterminal.dev/ntnodegraph v0.3.0
 )
 
 require (

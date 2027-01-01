@@ -2,7 +2,7 @@
 
 All notable changes to `nimbleterminal.dev/ntnodegraph` are documented in this file.
 
-## [Unreleased]
+## [0.3.0] - 2027-01-01
 
 ### Changed
 
